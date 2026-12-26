@@ -1,0 +1,41 @@
+Stream Render Engine — license by component
+
+Copyright (c) 2026 Nyarlathotep233 and Stream Render Engine contributors
+
+1. Independent platform components — GNU AGPL version 3 only
+
+The original project code and materials under the following paths are
+licensed under the GNU Affero General Public License, version 3 only
+(SPDX: AGPL-3.0-only). See LICENSES/AGPL-3.0-only.txt.
+
+  Platform/Product/          Windows supervisor, host and media relay
+  Platform/DesktopConsole/   Desktop application
+  Source/Dashboard/          Browser player, except src/fsr.js
+  Source/LinuxGateway/       Linux gateway
+
+This software is provided WITHOUT ANY WARRANTY, including any implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Commercial use is permitted under the AGPL. For alternative terms covering
+rights held by the project owner, contact https://github.com/Nyarlathotep233.
+No separate commercial license is granted by this notice. An alternative
+license requires a separate agreement with the applicable rights holders.
+
+2. Unreal integration and supporting files — MIT
+
+Original project material outside the four paths above, including Example/,
+Scripts/, Tests/ and repository documentation, is licensed under MIT.
+See LICENSES/MIT.txt. The MIT grant for these files does not extend to
+the platform code in section 1.
+
+3. Third-party material
+
+Third-party code, notices and license texts retain their own terms.
+Platform/LICENSE.md is Epic's MIT notice for the Pixel Streaming
+Infrastructure components, not a license for all of Platform/.
+Source/Dashboard/src/fsr.js retains its MIT notice. See THIRD_PARTY.md.
+Unreal Engine and its plugins are licensed separately by Epic Games.
+Neither this distribution nor a commercial agreement for this project's
+code grants rights to Epic's engine or replaces third-party terms.
+
+Project source: https://github.com/Nyarlathotep233/StreamRenderEngine

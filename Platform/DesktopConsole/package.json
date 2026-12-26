@@ -1,0 +1,7 @@
+{
+  "name": "@company/pixel-streaming-desktop",
+  "version": "1.0.0",
+  "author": "Pixel Streaming Server",
+  "license": "AGPL-3.0-only",
+  "private": true
+}

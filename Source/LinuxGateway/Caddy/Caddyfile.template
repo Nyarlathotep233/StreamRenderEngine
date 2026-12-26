@@ -1,0 +1,15 @@
+{
+ admin off
+ auto_https disable_redirects
+ default_sni @domain@
+ @contact@
+ servers {
+  protocols h1 h2
+  timeouts {
+   read_header 12s
+   idle 150s
+  }
+  max_header_size 24KB
+ }
+}
+@sites@

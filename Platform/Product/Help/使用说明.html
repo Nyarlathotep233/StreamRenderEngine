@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+<title>渲染服务管理器 · 本地帮助</title>
+<style>body{font:16px/1.82 "Segoe UI","Microsoft YaHei",sans-serif;background:#f4f7fc;color:#192a48;margin:0}main{max-width:850px;padding:45px 6vw 95px;margin:auto}header{background:linear-gradient(117deg,#172749,#305cdb);color:white;padding:38px;border-radius:19px}header small{letter-spacing:.18em}h1{line-height:1.25;margin:10px 0}h2{font-size:21px}p{margin:9px 0}section{padding:17px 32px;border-radius:15px;margin:18px 0;background:white;border:1px solid #e3e9f4}code{font-size:14px;color:#2150bc;background:#eff5fd;padding:.1em .3em;overflow-wrap:anywhere}strong{color:#20499a}ol{padding-left:1.4em}li{margin:.45em 0}aside{background:#fff7e5;color:#834900;padding:13px 20px;border-radius:9px}dt{font-weight:650}dd{margin-left:0;color:#4a5f82;margin-bottom:11px}@media print{main{padding:10px}header,section{color:#14243a;background:white;break-inside:avoid}}</style>
+<main><header><small>RENDER MANAGER　/　1.0</small><h1>打开看板，验证真实画面</h1><p>Windows 管理员本地使用手册</p></header>
+<section><h2>仅使用局域网</h2><ol>
+<li>在带独立 GPU 的 64 位 Windows 上完整解压运行目录。准备支持硬件编码的显卡驱动、.NET Framework 4.8 及 Microsoft Visual C++ x64 运行库。</li>
+<li>打开 <strong>渲染服务管理器.exe</strong>。先在运行概览查看项目名、程序状态及网卡。后台就绪后选择“预览看板”。如渲染处于停止状态，请先点“启动渲染”。</li>
+<li>示例默认仅本机访问。需要局域网共享时，请先设置访问码、选择受信任的内网网卡并应用。复制“局域网分享”一栏的链接，交给同网段用户在 Chrome 或 Edge 中打开。不要把回环地址发给其他电脑。</li>
+<li>让用户点击“暂停”和“左转”，同时检查“会话管理”中的帧数和路径。没有观众时显示零会话是正常状态。</li></ol>
+<p>打开管理器后，Windows 通知区域会显示产品图标，可能收在“显示隐藏的图标”中。关闭面板后托盘仍会刷新状态。悬停查看后台和渲染状态，双击重开面板，右键查看运行详情、启停渲染或退出后台。橙色双竖线表示暂停，红色叉号表示故障或保护，灰色表示未连接或后台已退出。</p>
+<p>解除暂停与启动渲染是两步独立操作。退出管理器与托盘不会停止后台；停止 Windows 服务与退出便携后台会结束当前会话。托盘仅在当前用户打开管理器后运行，不改变开机启动策略。</p>
+<aside>便携宿主可以独立于管理面板运行，仍属于当前 Windows 登录会话。无人值守请安装常驻服务并完成目标机器实测。</aside></section>
+<section><h2>安装后台服务</h2><p>先核验总包哈希与来源，导出需保留的便携设置。打开“安装与维护”，选择“安装常驻服务”，由管理员在本机授权。首次安装读取随包项目。确认“渲染与服务 → 启动与恢复”中的自动渲染已打开。</p>
+<p>常驻程序位于 <code>%ProgramFiles%\StreamRenderEngine\Releases</code>，数据区位于 <code>%ProgramData%\StreamRenderEngine</code>。服务账户为 <code>NT SERVICE\StreamRenderEngine</code>。自定义工程、密钥和数据目录请分开授予所需的读取、执行或修改权限。</p>
+<p>让另一台电脑在服务器重启、未登录时验证视频和点击。再保持环绕，依次连接、断开及重连 RDP，确认解码、画面和输入持续正常。注销须单独测试。</p></section>
+<section><h2>按需添加公网入口</h2><p>在已获准的 Linux 主机部署随包网关，核实证书、域名、HTTPS 和 TURN 端口。由网关生成限时配对文件，安全传递后在“网络与网关 → 公网网关”中导入。自有 CA 可另行选择公开信任链。切勿导入私钥。</p><p>使用独立外网浏览器验证授权、首帧和交互。临时启用仅中继测试时确认路径包含 relay，完成后恢复自动协商。更换入口后重新配对，停用时在两端撤销。</p></section>
+<section><h2>快速排障</h2><dl>
+<dt>页面无法打开</dt><dd>核对监听网卡、分享网址、DNS、前缀及网页 TCP 端口。管理程序不修改防火墙。仅在授权后开放“端口清单”中需要的范围，禁止公开本机管理与 UE 推流端口。</dd>
+<dt>页面正常，但没有画面</dt><dd>沿“诊断日志”的检查顺序确认信令、UE 注册、媒体协商和浏览器解码。检查访客网络隔离、UDP、显存、显卡编码支持及驱动。跨网段无法直连时可指定现场 TURN。</dd>
+<dt>安装、升级或设置失败</dt><dd>打开“诊断日志”按时间和组件筛选。核对路径、证书、端口和虚拟账户权限。更改运行参数前使用“检查配置”。程序版本和配置分别支持恢复。安装维护日志位于数据区 logs 下。</dd>
+<dt>停止和卸载</dt><dd>“停止”回收渲染实例，仍保留本机管理功能。要完全退出便携宿主或停用常驻服务，请到“安装与维护”操作。卸载保留项目和配置，移交前妥善处理密钥及备份。</dd>
+</dl><p>诊断包只包含必要的状态与脱敏事件。对外提供前，仍应检查组织内部标识和自定义信息。</p></section><section><h2>资源保护与紧急操作</h2>
+<p>首次便携运行默认只启动管理后台。共享视角只用一个实例，独享每人一个。配置上限不是安全容量。独享实例不足时拒绝新连接，不会切换为共享视角。</p>
+<p>在“渲染与服务 → 并发与会话 → 资源保护策略”中，共享和独享视角都可以调整启动时的资源预留。共享视角始终只运行一个实例。旧配置升级保留“保守”策略。“均衡”根据实测峰值和剩余资源评估；“高性能”减少额外预留，适合负载稳定的服务器。独享视角下，“保守”策略需要匹配的项目预算才能增加实例。切换策略不会立即启动新实例。</p>
+<p>没有项目预算时，需采到启动峰值、每个实例的心跳与实际出流，且达到稳定期（默认 30 秒）后才评估下一个实例所需的显存、内存、帧率和编码余量。监测不足、负载不稳或预算不匹配时不扩容。可在“运行概览 → 资源与保护”查看具体原因。</p>
+<p>Windows 显存预算由系统为每个运行进程动态分配，不是整张显卡的可用显存。读不到预算、达到预算或显卡归属不明确时暂停扩容。UE 场景心跳还会报告帧号、近期最长帧和累计慢帧；帧号停滞、新增慢帧或反馈过期时等待稳定后再评估。这些检查不要求首个实例在启动前已有进程数据。</p>
+<p>在“渲染与服务 → 启动与恢复”可设置无人自动休眠分钟数，默认 10，设为 0 关闭。渲染就绪且没有会话时开始计时，断线保留期间不计时。休眠只释放渲染实例，后台继续运行。下次看板会话通过访问和资源检查后自动唤醒。手动暂停或触发故障保护时，访问不会唤醒渲染。</p>
+<p>常驻后台是否随 Windows 启动在“安装与维护”设置。后台启动时是否自动渲染、异常后是否重试在“渲染与服务 → 启动与恢复”分别设置。普通故障默认连续 3 次熔断，连续健康运行 300 秒后重置。GPU 崩溃或严重过载可提前进入保护。</p>
+<p>“停止”或“紧急停止全部渲染”后，重启仍保持暂停。确认风险消除后在概览解除，手动启动或等待下次自动渲染。“仅保存”不影响运行；“下次启动生效”会在后台重启时验证；“停止渲染后应用”会保持暂停。</p>
+<h2>管理器无法打开时</h2>
+<p>从运行目录打开 PowerShell，执行 <code>.\Services\RenderRescue.exe safe service</code>。常驻模式需要管理员权限；便携模式用当前用户运行，将 service 替换为 <code>%LOCALAPPDATA%\StreamRenderEngine\Portable</code> 内本项目的 16 位目录名。请核对 controller.json 中的 root，不要混用其他项目或旧版目录。</p>
+<p>可将 safe 替换为：pause 暂停、disable 关闭自动渲染、rollback 恢复上一次配置并关闭自动渲染、backup 备份、diagnose 导出诊断、resume 解除保护。safe 恢复共享单实例并关闭自动渲染，修改前自动备份。除备份和诊断外，运行中的新版宿主会回收其进程组并重建后台。resume 可能立即触发已配置的自动渲染，务必先排除故障。</p></section>
+</main></html>

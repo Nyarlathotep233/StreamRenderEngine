@@ -1,0 +1,8 @@
+{
+  "name": "@epicgames-ps/lib-pixelstreamingcommon-ue5.7",
+  "version": "0.1.5",
+  "sideEffects": false,
+  "author": "Epic Games",
+  "license": "MIT",
+  "private": true
+}

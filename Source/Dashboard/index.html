@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Stream Render Engine</title>
+ <link rel="icon" href="./assets/mark.svg">
+ <link rel="stylesheet" href="./assets/app.css">
+ <script defer src="./assets/app.js"></script>
+</head>
+<body>
+ <main>
+  <div id="stage"></div>
+  <header>
+   <img src="./assets/mark.svg" width="36" height="36" alt="">
+   <strong id="title">Stream Render Engine</strong>
+   <span id="scope"></span>
+   <button id="full">全屏</button>
+  </header>
+  <section id="connection" aria-live="polite">
+   <h1 id="status">正在连接渲染服务</h1>
+   <form hidden><input required type="password" aria-label="访问码" autocomplete="off" placeholder="内网访问码"><button>进入</button></form>
+   <button id="action" hidden>重试</button>
+  </section>
+  <footer hidden>
+   <div class="stats">
+    <output id="quality"></output>
+    <label hidden>公网画质 <select id="mode"></select></label>
+    <button id="export">导出连接记录</button>
+   </div>
+   <nav aria-label="控制示例相机">
+    <button data-op="left">左转</button><button data-op="right">右转</button>
+    <button data-op="near">拉近</button><button data-op="far">拉远</button>
+    <button data-op="orbit">环绕</button><button data-op="pause">暂停</button>
+    <button data-op="reset">复位</button>
+   </nav>
+  </footer>
+ </main>
+</body>
+</html>

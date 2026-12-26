@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "project": {
+    "name": "",
+    "version": "1.0.0",
+    "icon": "assets/mark.svg",
+    "executable": "",
+    "workDir": "",
+    "map": "",
+    "args": [],
+    "dashboard": "Dashboard",
+    "entry": "index.html",
+    "api": "",
+    "protocol": "1",
+    "health": false
+  },
+  "network": {
+    "listen": "0.0.0.0",
+    "host": "auto",
+    "scheme": "http",
+    "port": 8920,
+    "prefix": "/",
+    "publicUrl": "",
+    "certificate": "",
+    "keyFile": "",
+    "stun": [],
+    "turn": [],
+    "relayOnly": false,
+    "ttl": 14400,
+    "access": "lan",
+    "trustedProxy": ""
+  },
+  "ports": {
+    "admin": 18920,
+    "player": 18921,
+    "streamer": 18922,
+    "mediaMin": 49152,
+    "mediaMax": 49360
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "bitrate": 18000,
+    "autoResolution": false,
+    "autoBitrate": false,
+    "streamPriority": "balanced",
+    "lanKbps": 60000,
+    "gatewayKbps": 6000,
+    "lanUtilization": 85,
+    "gatewayUtilization": 85,
+    "codec": "H264",
+    "capacity": 4,
+    "policy": "shared",
+    "capacityMode": "balanced",
+    "instances": 1,
+    "minFree": 1500
+  },
+  "session": {
+    "minutes": 120,
+    "idleSeconds": 1800,
+    "graceSeconds": 24,
+    "readySeconds": 180,
+    "heartbeatSeconds": 45
+  },
+  "service": {
+    "autoStart": true,
+    "autoRecover": true,
+    "sleepMinutes": 10,
+    "failureLimit": 3,
+    "stableSeconds": 30,
+    "healthySeconds": 300,
+    "overloadSeconds": 10,
+    "retrySeconds": 6,
+    "maxBackoff": 75,
+    "hangSeconds": 95,
+    "retentionDays": 14,
+    "logDir": "logs",
+    "dataDir": "data",
+    "backups": 5
+  },
+  "gateway": {
+    "endpoint": "",
+    "publicUrl": "",
+    "relayOnly": false,
+    "caFile": ""
+  }
+}

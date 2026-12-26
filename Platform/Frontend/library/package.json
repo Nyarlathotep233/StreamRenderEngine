@@ -1,0 +1,8 @@
+{
+  "name": "@epicgames-ps/lib-pixelstreamingfrontend-ue5.7",
+  "version": "0.3.0",
+  "sideEffects": false,
+  "author": "Epic Games",
+  "license": "MIT",
+  "private": true
+}

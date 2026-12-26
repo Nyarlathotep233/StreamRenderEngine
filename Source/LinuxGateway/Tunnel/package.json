@@ -1,0 +1,17 @@
+{
+  "name": "render-edge-gateway",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Authenticated reverse connection for browser streaming",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "ws": "8.21.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test"
+  }
+}

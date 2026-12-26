@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Modules": [
+    { "Name": "StreamDemo", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "PixelStreaming2", "Enabled": true },
+    { "Name": "PixelStreaming", "Enabled": false },
+    { "Name": "AndroidFileServer", "Enabled": false },
+    { "Name": "UdpMessaging", "Enabled": false },
+    { "Name": "TcpMessaging", "Enabled": false }
+  ]
+}

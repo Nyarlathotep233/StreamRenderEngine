@@ -1,0 +1,21 @@
+{
+  "nvencD3D12UsesCUDA": true,
+  "project": {
+    "name": "Stream Demo",
+    "version": "1.0.0",
+    "icon": "assets/mark.svg",
+    "executable": "Renderer/StreamDemo/Binaries/Win64/StreamDemo-Win64-Shipping.exe",
+    "workDir": "Renderer/StreamDemo/Binaries/Win64",
+    "map": "",
+    "args": ["-NoSound"],
+    "dashboard": "Dashboard",
+    "entry": "index.html",
+    "api": "",
+    "protocol": "1",
+    "health": true
+  },
+  "settings": {
+    "network": { "listen": "127.0.0.1" },
+    "render": { "autoResolution": true, "autoBitrate": true }
+  }
+}

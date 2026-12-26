@@ -1,0 +1,45 @@
+{
+  "name": "stream-render-engine",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Stream Render Engine",
+  "engines": {
+    "node": "22.14.0"
+  },
+  "scripts": {
+    "build:runtime": "node Product/build-runtime.cjs",
+    "build:console": "node Product/build-console.cjs",
+    "build:dashboard": "node ../Source/Dashboard/build.cjs"
+  },
+  "dependencies": {
+    "@protobuf-ts/runtime": "2.11.1",
+    "body-parser": "1.20.5",
+    "cors": "2.8.6",
+    "express": "4.22.2",
+    "express-rate-limit": "8.5.2",
+    "helmet": "8.2.0",
+    "hsts": "2.2.0",
+    "jsonc": "2.0.0",
+    "logform": "2.7.0",
+    "lucide-react": "1.25.0",
+    "qrcode.react": "4.2.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sdp": "3.2.2",
+    "winston": "3.19.0",
+    "winston-daily-rotate-file": "5.0.0",
+    "ws": "8.21.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@electron/fuses": "1.8.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "8.18.1",
+    "electron": "43.1.1",
+    "esbuild": "0.25.12",
+    "resedit": "1.7.2",
+    "typescript": "5.9.3"
+  }
+}

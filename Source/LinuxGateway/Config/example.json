@@ -1,0 +1,19 @@
+{
+  "domain": "edge.example.com",
+  "externalIP": "203.0.113.15",
+  "bindIP": "0.0.0.0",
+  "httpsPort": 443,
+  "tunnelPort": 443,
+  "loopbackPort": 16961,
+  "turnPort": 3478,
+  "relayMin": 54000,
+  "relayMax": 54511,
+  "turnTLSPort": 0,
+  "accessMinutes": 240,
+  "credentialSeconds": 14400,
+  "tls": "acme",
+  "email": "",
+  "certificate": "",
+  "privateKey": "",
+  "caFile": ""
+}

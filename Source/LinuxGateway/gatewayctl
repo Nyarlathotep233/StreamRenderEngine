@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+BASE="$(dirname "$(readlink -f "$0")")"
+exec /usr/bin/python3 "$BASE/Scripts/edge.py" "$@"
